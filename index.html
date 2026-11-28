@@ -890,6 +890,9 @@
         .s-ico-btn.ico-face { background: #f1f5f9; border-color: #cbd5e1; color: #334155; }
         .s-ico-btn.ico-face-ok { background: #dcfce7; border-color: #22c55e; color: #15803d; box-shadow: 0 0 0 1px rgba(34,197,94,0.3); }
         .daily-name-line { display: flex; align-items: center; gap: 8px; }
+        .daily-name-line:has(.mcnt) { width: 100%; }
+        .mcnt { margin-right: auto; flex-shrink: 0; direction: ltr; font-weight: 900; font-size: 13px; line-height: 1; padding: 5px 9px; border-radius: 10px; background: #fff; color: #be123c; border: 1.5px solid #fda4af; }
+        body.dark-mode .mcnt { background: rgba(255,255,255,0.12); color: #fecdd3; border-color: rgba(251,113,133,0.55); }
         .daily-chk { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; margin: 0; flex-shrink: 0; }
 
         .group-bottom-details { margin-top: 22px; padding-top: 16px; border-top: 1.5px dashed rgba(148, 163, 184, 0.55); }
@@ -3999,9 +4002,10 @@ body.dark-mode .side-menu-drawer{background:rgba(15,23,42,.82)!important;border-
                 const isAtt = Boolean(student.attendanceSessions && student.attendanceSessions[curIdx]);
                 const isPaid = Boolean(student.paidSessions && student.paidSessions[curIdx]);
                 const isMonthly = student.paymentMode === 'monthly';
-                let payBtnHtml = '', rowUnpaid = false;
+                let payBtnHtml = '', rowUnpaid = false, cntHtml = '';
                 if (isMonthly) {
                     const m = getStudentMonthlyState(student);
+                    cntHtml = `<span class="mcnt" title="حصص حضرها من آخر دفع">${m.attendedSincePay}/4</span>`;
                     payBtnHtml = m.isPaid
                         ? `<button type="button" class="daily-toggle-btn pay-monthly-paid" onclick="openMonthlyPayModal('${student.id}')">✅ دفع (${m.attendedSincePay}/4)</button>`
                         : `<button type="button" class="daily-toggle-btn pay-monthly-due" onclick="openMonthlyPayModal('${student.id}')">❌ لم يدفع (${m.attendedSincePay}/4)</button>`;
@@ -4011,7 +4015,7 @@ body.dark-mode .side-menu-drawer{background:rgba(15,23,42,.82)!important;border-
                     else if (isAtt) { rowUnpaid = true; payBtnHtml = `<button type="button" class="daily-toggle-btn pay-no" onclick="toggleSessionPay('${student.id}', ${curIdx}, true)">⏳ لم يدفع</button>`; }
                     else payBtnHtml = `<button type="button" class="daily-toggle-btn pay-muted" onclick="toggleSessionPay('${student.id}', ${curIdx}, true)">غائب —</button>`;
                 }
-                return `<div class="daily-row ${rowUnpaid ? 'is-unpaid' : (isAtt ? 'is-present' : '')}"><div class="daily-student-info"><div style="width:100%;"><div class="daily-name-line"><input type="checkbox" class="daily-chk" ${selectedStudentIds.has(String(student.id)) ? 'checked' : ''} onchange="toggleRowSelect('${student.id}', this.checked)"><button type="button" class="student-name-btn" onclick="openStudentArchiveModal('${student.id}')">${escHtml(student.name)} ${renderFaceSavedMark(student)}</button></div>${renderStudentMiniIcons(student.id)}</div></div><div class="daily-controls"><button type="button" class="daily-toggle-btn ${isAtt ? 'att-yes' : 'att-no'}" onclick="toggleSessionAtt('${student.id}', ${curIdx}, ${!isAtt})">${isAtt ? '✅ حاضر' : '❌ غائب'}</button>${payBtnHtml}</div></div>`;
+                return `<div class="daily-row ${rowUnpaid ? 'is-unpaid' : (isAtt ? 'is-present' : '')}"><div class="daily-student-info"><div style="width:100%;"><div class="daily-name-line"><input type="checkbox" class="daily-chk" ${selectedStudentIds.has(String(student.id)) ? 'checked' : ''} onchange="toggleRowSelect('${student.id}', this.checked)"><button type="button" class="student-name-btn" onclick="openStudentArchiveModal('${student.id}')">${escHtml(student.name)} ${renderFaceSavedMark(student)}</button>${cntHtml}</div>${renderStudentMiniIcons(student.id)}</div></div><div class="daily-controls"><button type="button" class="daily-toggle-btn ${isAtt ? 'att-yes' : 'att-no'}" onclick="toggleSessionAtt('${student.id}', ${curIdx}, ${!isAtt})">${isAtt ? '✅ حاضر' : '❌ غائب'}</button>${payBtnHtml}</div></div>`;
             }).join('');
         }
 
