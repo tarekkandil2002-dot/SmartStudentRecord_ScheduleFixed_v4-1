@@ -1,5 +1,5 @@
 // Service Worker - سجل الطلاب الذكي (الإصدار 11.9 + Face ID Offline)
-const CACHE_NAME = 'smart-student-record-v12.6';
+const CACHE_NAME = 'smart-student-record-v12.9-ios';
 
 const CORE_ASSETS = [
   './',

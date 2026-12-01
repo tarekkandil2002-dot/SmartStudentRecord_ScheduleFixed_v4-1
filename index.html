@@ -890,6 +890,10 @@
         .s-ico-btn.ico-face { background: #f1f5f9; border-color: #cbd5e1; color: #334155; }
         .s-ico-btn.ico-face-ok { background: #dcfce7; border-color: #22c55e; color: #15803d; box-shadow: 0 0 0 1px rgba(34,197,94,0.3); }
         .daily-name-line { display: flex; align-items: center; gap: 8px; }
+        .daily-name-line .dn-name { flex: 1; min-width: 0; display: block; white-space: nowrap; overflow: hidden; line-height: 1.5; }
+        .daily-name-line .dn-face { width: 56px; flex: none; text-align: center; min-height: 26px; }
+        .daily-name-line .dn-pill { width: 68px; flex: none; text-align: center; }
+        .daily-name-line .dn-pill .mc-badge { margin: 0; width: 100%; box-sizing: border-box; padding: 3px 0; font-size: 14px; }
         .daily-chk { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; margin: 0; flex-shrink: 0; }
 
         .group-bottom-details { margin-top: 22px; padding-top: 16px; border-top: 1.5px dashed rgba(148, 163, 184, 0.55); }
@@ -1351,6 +1355,27 @@ body.dark-mode .side-menu-drawer{background:rgba(15,23,42,.82)!important;border-
         .mc-hist { display: flex; flex-wrap: wrap; gap: 8px; }
         .mc-hist div { flex: 1 1 40%; border: 2px solid #cfd8e3; border-radius: 12px; padding: 7px; text-align: center; font-size: 13px; }
         .mc-hist .no { background: #fde8e8; border-color: #e57373; }
+        #monthCardModal .list{margin:10px 0}#monthCardModal .sr{display:flex;align-items:center;gap:8px;padding:9px 4px;border-bottom:1px solid #e5ecf5}
+        #monthCardModal .d{font-weight:900;font-size:16px;min-width:74px}#monthCardModal .ch{border-radius:10px;padding:3px 10px;font-size:13px;font-weight:800;white-space:nowrap}
+        #monthCardModal .ch.ok{background:#e1f7ea;color:#146c3c}#monthCardModal .ch.no{background:#fde8e8;color:#b0123a}#monthCardModal .nt{margin-right:auto;font-size:12px;color:#92400e}
+        #monthCardModal .pb{margin-right:auto;border-radius:12px;padding:7px 14px;font-weight:900;font-size:14px;font-family:inherit;cursor:pointer;border:0}
+        #monthCardModal .pb.ok{background:#16a56f;color:#fff}#monthCardModal .pb.wa{background:#fff7e6;border:2px solid #f59e0b;color:#92400e}
+        .mc-hd{position:relative}
+        #monthCardModal .modal-card{position:relative}
+        .nav{display:flex;align-items:center;justify-content:space-between;background:#eef3ff;border-radius:14px;padding:6px 8px;margin:6px 0 10px}
+        .nav button{border:0;background:#5b8def;color:#fff;border-radius:10px;width:44px;height:38px;font-size:20px;font-weight:900;cursor:pointer}
+        .nav button.off{background:#cbd5e1;cursor:default}
+        .nav div{text-align:center;font-weight:900;font-size:16px}.nav small{display:block;font-size:12px;color:#64748b;font-weight:700}
+        .mc-s{position:relative}.mc-s i{position:absolute;top:2px;left:5px;font-style:normal;font-size:11px;color:#64748b}
+        .mc-add{border:2px dashed #5b8def;color:#5b8def;background:#fff;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+        .hint{font-size:12px;color:#64748b;margin:2px 0 6px}
+        .mc-edit input{width:100%;box-sizing:border-box}
+        #mcSheet .dim{position:absolute;inset:0;background:#0006;z-index:5}
+        #mcSheet .sheet{background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -6px 20px #0003;padding:16px;position:absolute;bottom:0;left:0;right:0;z-index:6;color:#1e293b}
+        #mcSheet h4{margin:0 0 10px;font-size:17px}
+        .seg{display:flex;gap:8px;margin:8px 0}.seg div{flex:1;text-align:center;border:2px solid #cfd8e3;border-radius:12px;padding:10px 0;font-weight:900;font-size:15px;cursor:pointer}
+        .seg .a{background:#e1f7ea;border-color:#34b36b;color:#146c3c}.seg .b{background:#fff1f4;border-color:#e57373;color:#b0123a}.seg .on{outline:3px solid #5b8def}
+        #mcSheet .sv{background:#16a56f}#mcSheet .cl{background:#94a3b8}#mcSheet .dl{background:#e0506a}
         .mc-hist b { display: block; font-size: 12px; }
 </style>
 </head>
@@ -2043,8 +2068,8 @@ body.dark-mode .side-menu-drawer{background:rgba(15,23,42,.82)!important;border-
         /* =====================================================================
            سجل الطلاب الذكي - الإصدار 11.9 (مدمج به نظام التحضير بالوجه Face ID)
            ===================================================================== */
-        const APP_VERSION = '12.6';
-        const APP_VERSION_NOTE = 'شاشة الشهر للطلاب الشهري • عدّ الحصص الحاضرة • كارت ولي الأمر';
+        const APP_VERSION = '12.9';
+        const APP_VERSION_NOTE = 'ترتيب صف الطالب اليومي (الاسم في سطر واحد، عمود ثابت للوجه والفلوس) • شاشة حساب الطالب بالحصة: مدفوع/غير مدفوع بتاريخ الدفع • تعديل الحصص • صورة لولي الأمر • + شاشة الشهر القابلة للتعديل';
         document.title = 'سجل الطلاب الذكي - الإصدار ' + APP_VERSION;
         (function () { const p = document.getElementById('appVersionPill'); if (p) { p.textContent = 'الإصدار ' + APP_VERSION + ' • جديد'; p.title = APP_VERSION_NOTE; } })();
         const WEEK_DAYS = ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
@@ -2594,20 +2619,28 @@ body.dark-mode .side-menu-drawer{background:rgba(15,23,42,.82)!important;border-
             const base = mcBaseDate(student);
             const cur = group ? (group.currentSession || 1) : 1;
             const dates = (group && group.sessionDates) || [];
+            const hidden = student.mcHidden || {}, over = student.mcDateOver || {};
             const mk = n => ({ n, items: [], attended: 0, missed: 0, closed: false });
             const cycles = [mk(1)];
             let start = -1;
             for (let i = 0; i < dates.length; i++) { if (dates[i] && dates[i] >= base) { start = i; break; } }
+            const entries = [];
             if (start >= 0) {
                 for (let i = start; i < cur && i < dates.length; i++) {
+                    if (hidden[i]) continue;
                     const att = Boolean(student.attendanceSessions && student.attendanceSessions[i]);
                     const st = att ? 'ok' : (i < cur - 1 ? 'no' : 'wait');
-                    const c = cycles[cycles.length - 1];
-                    c.items.push({ i, date: dates[i] || '', st });
-                    if (st === 'ok') { c.attended++; if (c.attended >= MONTHLY_LIMIT) { c.closed = true; cycles.push(mk(c.n + 1)); } }
-                    else if (st === 'no') c.missed++;
+                    entries.push({ i, date: over[i] || dates[i] || '', gdate: dates[i] || '', st, extra: '' });
                 }
             }
+            (student.mcExtras || []).forEach(e => { if (e && e.date && e.date >= base) entries.push({ i: -1, date: e.date, gdate: e.date, st: 'ok', extra: e.id }); });
+            entries.sort((a, b) => (a.date < b.date ? -1 : (a.date > b.date ? 1 : 0)));
+            entries.forEach(x => {
+                const c = cycles[cycles.length - 1];
+                c.items.push(x);
+                if (x.st === 'ok') { c.attended++; if (c.attended >= MONTHLY_LIMIT) { c.closed = true; cycles.push(mk(c.n + 1)); } }
+                else if (x.st === 'no') c.missed++;
+            });
             let display = cycles[cycles.length - 1], next = null;
             if (cycles.length > 1 && display.attended === 0 && cycles[cycles.length - 2].closed) { next = display; display = cycles[cycles.length - 2]; }
             return { cycles, display, next, base, group };
@@ -2628,7 +2661,13 @@ body.dark-mode .side-menu-drawer{background:rgba(15,23,42,.82)!important;border-
             };
         }
         function mcBadgeHtml(student) {
-            if (student.paymentMode !== 'monthly') return '';
+            if (student.paymentMode !== 'monthly') {
+                const grp = groups.find(g => g.id === student.groupId);
+                if (!grp) return '';
+                const sp = getStudentSessionPayState(student, grp.currentSession || 1);
+                const fee = Number(grp.fee) || 0;
+                return `<button type="button" class="mc-badge ${sp.isDue ? '' : 'mc-done'}" onclick="openSessionPayCard('${student.id}')" title="حساب الطالب">${sp.isDue ? (sp.unpaidAttendedCount * fee) + ' ج' : '✓'}</button>`;
+            }
             const m = getStudentMonthlyState(student);
             return `<button type="button" class="mc-badge ${m.closed ? 'mc-done' : ''}" onclick="openMonthlyPayModal('${student.id}')" title="شاشة الشهر">${m.attendedSincePay}/${MONTHLY_LIMIT}</button>`;
         }
@@ -2648,16 +2687,21 @@ body.dark-mode .side-menu-drawer{background:rgba(15,23,42,.82)!important;border-
             if (!c.items.length) return '';
             return formatShortDate(c.items[0].date) + ' إلى ' + formatShortDate(c.items[c.items.length - 1].date);
         }
+        const mcView = {};
         function mcData(student) {
             const mc = mcComputeCycles(student);
             const pays = mcPays(student);
-            const d = mc.display;
+            let d = mc.display;
+            const vn = mcView[student.id];
+            if (vn) { const f = mc.cycles.find(c => c.n === vn); if (f) d = f; }
             const fee = Number(mc.group && mc.group.fee) || 0;
             const total = fee * MONTHLY_LIMIT;
             const pay = pays[String(d.n)] || null;
             const paid = pay ? (Number(pay.amount) || total) : 0;
-            const history = mc.cycles.filter(c => c.n < d.n && c.closed).reverse().slice(0, 6).map(c => ({ n: c.n, label: mcDateRange(c), pay: pays[String(c.n)] || null }));
-            return { mc, d, pay, total, paid, remaining: pay ? Math.max(0, total - paid) : total, next: mc.next, history };
+            const nxt = mc.cycles.find(c => c.n === d.n + 1) || null;
+            const startDate = d.n === 1 ? mc.base : (d.items[0] ? d.items[0].date : '');
+            const history = mc.cycles.filter(c => c.n !== d.n && c.closed).reverse().slice(0, 6).map(c => ({ n: c.n, label: mcDateRange(c), pay: pays[String(c.n)] || null }));
+            return { mc, d, pay, total, paid, remaining: pay ? Math.max(0, total - paid) : total, next: nxt, history, startDate, count: mc.cycles.length };
         }
         function mcStripHtml(d, pay) {
             let h = '';
@@ -2669,10 +2713,14 @@ body.dark-mode .side-menu-drawer{background:rgba(15,23,42,.82)!important;border-
             if (!pay) h += '<span class="mc-ln"></span><span class="mc-money mc-q">؟</span>';
             return `<div class="mc-strip">${h}</div>`;
         }
-        function mcItemHtml(x) {
-            if (x.st === 'ok') return `<div class="mc-s ok"><b>${formatShortDate(x.date)}</b>حضر</div>`;
-            if (x.st === 'no') return `<div class="mc-s no"><b>${formatShortDate(x.date)}</b>غاب<small>لا يُحسب</small></div>`;
-            return `<div class="mc-s wait"><b>${formatShortDate(x.date)}</b>اليوم</div>`;
+        function mcItemHtml(x, sid) {
+            const key = x.extra ? 'x' + x.extra : 'g' + x.i;
+            const oc = sid ? ` onclick="mcEdit('${sid}','${key}')" style="cursor:pointer"` : '';
+            const pen = sid ? '<i>✎</i>' : '';
+            const dt = formatShortDate(x.date);
+            if (x.st === 'ok') return `<div class="mc-s ok"${oc}>${pen}<b>${dt}</b>${x.extra ? 'تعويض' : 'حضر'}</div>`;
+            if (x.st === 'no') return `<div class="mc-s no"${oc}>${pen}<b>${dt}</b>غاب<small>لا يُحسب</small></div>`;
+            return `<div class="mc-s wait"${oc}>${pen}<b>${dt}</b>اليوم</div>`;
         }
         function renderMonthCard(studentId) {
             const student = students.find(s => s.id === studentId);
@@ -2680,28 +2728,34 @@ body.dark-mode .side-menu-drawer{background:rgba(15,23,42,.82)!important;border-
             if (!student || !box) return;
             const D = mcData(student), d = D.d;
             const paid = Boolean(D.pay);
+            const sid = student.id;
+            const hiddenCount = Object.keys(student.mcHidden || {}).filter(k => student.mcHidden[k]).length;
             let h = `<div class="mc-name">${escHtml(student.name)}</div>`;
+            h += `<div class="nav"><button type="button" ${d.n <= 1 ? 'class="off" disabled' : ''} onclick="mcNav('${sid}', -1)">›</button><div>الدورة ${d.n}<small>${mcDateRange(d) || 'لا توجد حصص بعد'}</small></div><button type="button" ${d.n >= D.count ? 'class="off" disabled' : ''} onclick="mcNav('${sid}', 1)">‹</button></div>`;
             if (d.closed) h += '<div class="mc-banner">تم إنهاء الشهر ✓ (4 حصص)</div>';
             if (d.closed && !paid) h += '<div class="mc-need">مطلوب الدفع</div>';
             h += `<div class="mc-k"><div class="g"><b>${d.attended}</b>حضر</div><div class="r"><b>${d.missed}</b>غاب</div></div>`;
-            h += '<div class="mc-grid">' + d.items.map(mcItemHtml).join('') + (d.closed ? '' : '<div class="mc-s empty"><b>—</b>قادم</div>') + '</div>';
+            h += '<div class="mc-grid">' + d.items.map(x => mcItemHtml(x, sid)).join('') + (d.closed ? '' : '<div class="mc-s empty"><b>—</b>قادم</div>') + `<div class="mc-s mc-add" onclick="mcEdit('${sid}','new')">+</div></div>`;
+            h += '<div class="hint">اضغط أي مربع لتعديله. + لإضافة حصة تعويض أو نسيت تسجيلها.</div>';
             h += `<div class="mc-row"><span>تاريخ الدفع</span><b>${paid ? formatShortDate(D.pay.date) : 'لم يتم الدفع'}</b></div>`;
             h += `<div class="mc-row"><span>المدفوع</span><b>${D.paid} ج</b></div>`;
             h += paid && D.remaining === 0 ? '<div class="mc-due ok">المتبقي: 0 ج • مسدد</div>' : `<div class="mc-due warn">المتبقي: ${D.remaining} ج</div>`;
             h += '<div class="mc-h">الدفع مقابل الحصص</div>' + mcStripHtml(d, D.pay) + `<div class="mc-cap">${paid ? mcPayCaption(d, D.pay.date) + ' (' + formatShortDate(D.pay.date) + ')' : 'لم يتم الدفع'}</div>`;
-            h += `<div class="mc-edit"><label>تاريخ الدفع<input type="date" id="mcPayDate" value="${paid ? D.pay.date : localDateString()}"></label><label>المبلغ<input type="number" id="mcPayAmt" min="0" step="1" value="${paid ? (Number(D.pay.amount) || D.total) : D.total}"></label></div>`;
-            h += `<div class="mc-btns"><button type="button" style="background:#16a56f" onclick="mcSavePayment('${student.id}', ${d.n})">حفظ الدفع</button>${paid ? `<button type="button" style="background:#e11d48" onclick="mcClearPayment('${student.id}', ${d.n})">مسح الدفع</button>` : ''}</div>`;
-            if (d.closed) {
-                const nx = D.next ? D.next.items : [];
-                h += '<div class="mc-h">الدورة الجديدة 0/4</div><div class="mc-grid">' + nx.map(mcItemHtml).join('') + '<div class="mc-s empty"><b>—</b>بانتظار الحصة</div></div>';
+            h += '<div class="mc-h">بداية الدورة والدفع</div>';
+            h += `<div class="mc-edit"><label>بداية الدورة<input type="date" id="mcStart" value="${D.startDate || ''}" ${d.n === 1 ? '' : 'disabled'}></label><label>تاريخ الدفع<input type="date" id="mcPayDate" value="${paid ? D.pay.date : ''}"></label><label>المبلغ<input type="number" id="mcPayAmt" min="0" step="1" value="${paid ? (Number(D.pay.amount) || D.total) : D.total}"></label></div>`;
+            if (d.n !== 1) h += '<div class="hint">بداية الدورة تتغير من الدورة 1 أو بتعديل/حذف الحصص.</div>';
+            h += `<div class="mc-btns"><button type="button" style="background:#16a56f" onclick="mcSaveAll('${sid}', ${d.n})">حفظ</button>${paid ? `<button type="button" style="background:#94a3b8" onclick="mcClearPayment('${sid}', ${d.n})">مسح الدفع</button>` : ''}</div>`;
+            if (d.closed && D.next && !D.next.closed) {
+                h += '<div class="mc-h">الدورة التالية ' + D.next.attended + '/4</div><div class="mc-grid">' + D.next.items.map(x => mcItemHtml(x, sid)).join('') + '<div class="mc-s empty"><b>—</b>بانتظار الحصة</div></div>';
             }
             if (D.history.length) {
-                h += '<div class="mc-h">سجل الدفع السابق</div><div class="mc-hist">' + D.history.map(x => x.pay
-                    ? `<div><b>${x.label}</b>دفع ${formatShortDate(x.pay.date)}</div>` : `<div class="no"><b>${x.label}</b>غير مدفوع</div>`).join('') + '</div>';
+                h += '<div class="mc-h">الدورات الأخرى (اضغط للانتقال)</div><div class="mc-hist">' + D.history.map(x => `<div class="${x.pay ? '' : 'no'}" style="cursor:pointer" onclick="mcGo('${sid}', ${x.n})"><b>الدورة ${x.n} • ${x.label}</b>${x.pay ? 'دفع ' + formatShortDate(x.pay.date) : 'غير مدفوع'}</div>`).join('') + '</div>';
             }
-            h += `<div class="mc-btns"><button type="button" style="background:#25D366" onclick="mcSendParent('${student.id}')">إرسال للولي (صورة)</button><button type="button" style="background:#64748b" onclick="closeModal('monthCardModal')">إغلاق</button></div>`;
+            if (hiddenCount) h += `<div class="mc-btns"><button type="button" style="background:#94a3b8" onclick="mcRestoreHidden('${sid}')">استعادة الحصص المخفية (${hiddenCount})</button></div>`;
+            h += `<div class="mc-btns"><button type="button" style="background:#25D366" onclick="mcSendParent('${sid}')">إرسال للولي (صورة)</button><button type="button" style="background:#64748b" onclick="closeModal('monthCardModal')">إغلاق</button></div>`;
+            const hd0 = document.querySelector('#monthCardModal .mc-hd'); if (hd0 && hd0.firstChild) hd0.firstChild.nodeValue = 'شاشة الشهر';
             const gs = document.getElementById('monthCardSub');
-            if (gs) gs.textContent = (mcDateRange(d) ? 'الدورة ' + mcDateRange(d) + ' • ' : '') + getTeacherName();
+            if (gs) gs.textContent = 'الدورة ' + d.n + ' • ' + getTeacherName();
             box.innerHTML = h;
         }
         let mcCurrentId = null;
@@ -2710,36 +2764,128 @@ body.dark-mode .side-menu-drawer{background:rgba(15,23,42,.82)!important;border-
             if (!student) return;
             if (student.paymentMode !== 'monthly') student.paymentMode = 'monthly';
             mcCurrentId = studentId;
+            delete mcView[studentId];
             renderMonthCard(studentId);
             openModalById('monthCardModal');
         }
         function mcAfterChange(studentId) {
+            const st0 = students.find(x => x.id === studentId);
+            if (st0 && st0.paymentMode !== 'monthly') { spAfterChange(studentId); return; }
             saveStorage();
             if (activeGroupId) renderStudentsTable(); else renderDashboard();
             renderMonthCard(studentId);
         }
-        function mcSavePayment(studentId, n) {
-            const student = students.find(s => s.id === studentId);
-            if (!student) return;
+        function mcNav(studentId, dir) {
+            const student = students.find(s => s.id === studentId); if (!student) return;
+            const D = mcData(student);
+            mcView[studentId] = Math.min(D.count, Math.max(1, D.d.n + dir));
+            renderMonthCard(studentId);
+        }
+        function mcGo(studentId, n) { mcView[studentId] = n; renderMonthCard(studentId); }
+        let mcSheetSt = 'ok';
+        function mcSheetClose() { const s = document.getElementById('mcSheet'); if (s) s.remove(); }
+        function mcSetSt(st) {
+            mcSheetSt = st;
+            const a = document.getElementById('mcSegA'), b = document.getElementById('mcSegB');
+            if (a) a.classList.toggle('on', st === 'ok'); if (b) b.classList.toggle('on', st === 'no');
+        }
+        function mcEdit(studentId, key) {
+            const student = students.find(s => s.id === studentId); if (!student) return;
+            const group = groups.find(g => g.id === student.groupId) || null;
+            const isNew = key === 'new', isExtra = key.charAt(0) === 'x';
+            let date = localDateString(), title = 'إضافة حصة', att = true;
+            if (isExtra) { const e = (student.mcExtras || []).find(x => x.id === key.slice(1)); if (!e) return; date = e.date; title = 'حصة تعويض ' + formatShortDate(date); }
+            else if (!isNew) {
+                const i = Number(key.slice(1));
+                const gd = (group && group.sessionDates && group.sessionDates[i]) || '';
+                date = (student.mcDateOver && student.mcDateOver[i]) || gd;
+                att = Boolean(student.attendanceSessions && student.attendanceSessions[i]);
+                title = 'حصة ' + formatShortDate(date);
+            }
+            mcSheetSt = att ? 'ok' : 'no';
+            const card = document.querySelector('#monthCardModal .modal-card');
+            mcSheetClose();
+            const sh = document.createElement('div'); sh.id = 'mcSheet';
+            let h = '<div class="dim" onclick="mcSheetClose()"></div><div class="sheet"><h4>' + title + '</h4>';
+            if (!isNew && !isExtra) h += '<div class="seg"><div id="mcSegA" class="a ' + (att ? 'on' : '') + '" onclick="mcSetSt(\'ok\')">حضر</div><div id="mcSegB" class="b ' + (att ? '' : 'on') + '" onclick="mcSetSt(\'no\')">غاب</div></div>';
+            h += '<div class="mc-edit"><label>تاريخ الحصة<input type="date" id="mcSheetDate" value="' + date + '"></label></div>';
+            h += '<div class="hint" style="margin-top:8px">' + (isNew ? 'تُحسب كحصة حضور في الدورة حسب تاريخها.' : (isExtra ? '' : 'تعديل حضر/غاب يغيّر الحضور في الصفحة اليومية كمان. تغيير التاريخ يخص هذا الطالب فقط.')) + '</div>';
+            h += '<div class="mc-btns"><button type="button" class="sv" onclick="mcSheetSave(\'' + studentId + '\',\'' + key + '\')">حفظ</button>' + (isNew ? '' : '<button type="button" class="dl" onclick="mcSheetDelete(\'' + studentId + '\',\'' + key + '\')">' + (isExtra ? 'حذف الحصة' : 'إخفاء الحصة') + '</button>') + '<button type="button" class="cl" onclick="mcSheetClose()">إلغاء</button></div></div>';
+            sh.innerHTML = h; card.appendChild(sh);
+        }
+        function mcSheetSave(studentId, key) {
+            const student = students.find(s => s.id === studentId); if (!student) return;
+            const date = document.getElementById('mcSheetDate').value;
+            if (!parseLocalDate(date)) { alert('برجاء اختيار تاريخ صحيح.'); return; }
+            if (key === 'new') {
+                if (!Array.isArray(student.mcExtras)) student.mcExtras = [];
+                student.mcExtras.push({ id: 'x' + Date.now(), date });
+            } else if (key.charAt(0) === 'x') {
+                const e = (student.mcExtras || []).find(x => x.id === key.slice(1)); if (e) e.date = date;
+            } else {
+                const i = Number(key.slice(1));
+                const group = groups.find(g => g.id === student.groupId) || null;
+                const gd = (group && group.sessionDates && group.sessionDates[i]) || '';
+                if (!Array.isArray(student.attendanceSessions)) student.attendanceSessions = [];
+                while (student.attendanceSessions.length <= i) student.attendanceSessions.push(false);
+                student.attendanceSessions[i] = (mcSheetSt === 'ok');
+                if (!student.mcDateOver) student.mcDateOver = {};
+                if (date === gd) delete student.mcDateOver[i]; else student.mcDateOver[i] = date;
+            }
+            mcSheetClose(); mcAfterChange(studentId);
+        }
+        function mcSheetDelete(studentId, key) {
+            const student = students.find(s => s.id === studentId); if (!student) return;
+            if (key.charAt(0) === 'x') {
+                if (!confirm('حذف حصة التعويض دي؟')) return;
+                student.mcExtras = (student.mcExtras || []).filter(x => x.id !== key.slice(1));
+            } else {
+                if (!confirm('إخفاء الحصة دي من حساب الطالب؟ الحصة نفسها تفضل في المجموعة، وتقدر تستعيدها.')) return;
+                if (!student.mcHidden) student.mcHidden = {};
+                student.mcHidden[Number(key.slice(1))] = true;
+            }
+            mcSheetClose(); mcAfterChange(studentId);
+        }
+        function mcRestoreHidden(studentId) {
+            const student = students.find(s => s.id === studentId); if (!student) return;
+            student.mcHidden = {}; mcAfterChange(studentId);
+        }
+        function mcSyncHistory(student, n, oldPay, newPay) {
+            if (!Array.isArray(student.monthlyPaymentsHistory)) student.monthlyPaymentsHistory = [];
+            student.monthlyPaymentsHistory = student.monthlyPaymentsHistory.filter(h => !(h && (h.cycleNo === n || (oldPay && !h.cycleNo && h.date === oldPay.date))));
+            if (newPay) student.monthlyPaymentsHistory.unshift({ id: 'mp_c' + n + '_' + Date.now(), cycleNo: n, date: newPay.date, cycleStart: mcBaseDate(student), amount: newPay.amount });
+            const ds = Object.keys(student.monthlyPays || {}).map(k => student.monthlyPays[k].date).filter(Boolean).sort();
+            student.monthlyPaymentDate = ds.length ? ds[ds.length - 1] : '';
+        }
+        function mcSaveAll(studentId, n) {
+            const student = students.find(s => s.id === studentId); if (!student) return;
+            const startEl = document.getElementById('mcStart');
             const date = document.getElementById('mcPayDate').value;
             const amount = parseFloat(document.getElementById('mcPayAmt').value) || 0;
-            if (!parseLocalDate(date)) { alert('برجاء اختيار تاريخ دفع صحيح.'); return; }
-            student.monthlyPays = Object.assign({}, mcPays(student));
-            student.monthlyPays[String(n)] = { date, amount };
-            student.paymentMode = 'monthly';
-            if (!Array.isArray(student.monthlyPaymentsHistory)) student.monthlyPaymentsHistory = [];
-            student.monthlyPaymentsHistory.unshift({ id: 'mp_' + Date.now(), date, cycleStart: mcBaseDate(student), amount });
-            student.monthlyPaymentDate = date;
+            if (n === 1 && startEl && !startEl.disabled && startEl.value && startEl.value !== mcBaseDate(student)) {
+                if (!parseLocalDate(startEl.value)) { alert('تاريخ بداية الدورة غير صحيح.'); return; }
+                if (Object.keys(mcPays(student)).length && !confirm('تغيير بداية الدورة يعيد حساب الدورات، والدفعات بتفضل مرتبطة برقم الدورة. راجع الدفعات بعد التغيير. تكمل؟')) return;
+                const pays = Object.assign({}, mcPays(student)); student.monthlyPays = pays;
+                student.monthlyCycleStartDate = startEl.value;
+            }
+            if (date) {
+                if (!parseLocalDate(date)) { alert('برجاء اختيار تاريخ دفع صحيح.'); return; }
+                const oldPay = mcPays(student)[String(n)] || null;
+                student.monthlyPays = Object.assign({}, mcPays(student));
+                student.monthlyPays[String(n)] = { date, amount };
+                student.paymentMode = 'monthly';
+                mcSyncHistory(student, n, oldPay, { date, amount });
+            }
             mcAfterChange(studentId);
         }
         function mcClearPayment(studentId, n) {
             const student = students.find(s => s.id === studentId);
             if (!student) return;
             if (!confirm('مسح تاريخ الدفع لهذا الشهر؟')) return;
+            const oldPay = mcPays(student)[String(n)] || null;
             student.monthlyPays = Object.assign({}, mcPays(student));
             delete student.monthlyPays[String(n)];
-            const left = Object.keys(student.monthlyPays).map(k => student.monthlyPays[k].date).filter(Boolean).sort();
-            student.monthlyPaymentDate = left.length ? left[left.length - 1] : '';
+            mcSyncHistory(student, n, oldPay, null);
             mcAfterChange(studentId);
         }
         /* صورة كارت ولي الأمر (canvas) */
@@ -2760,7 +2906,7 @@ body.dark-mode .side-menu-drawer{background:rgba(15,23,42,.82)!important;border-
             c.fillStyle = g; c.fillRect(L, L, CW, 150); c.restore();
             c.fillStyle = '#fff'; c.textAlign = 'center';
             c.font = `bold 38px ${F}`; c.fillText('تقرير الطالب', W / 2, 62);
-            c.font = `24px ${F}`; c.fillText((mcDateRange(d) ? 'الدورة ' + mcDateRange(d) + ' • ' : '') + getTeacherName(), W / 2, 112);
+            c.font = `24px ${F}`; c.fillText((D.startDate ? 'بداية الدورة ' + formatShortDate(D.startDate) + (d.closed && d.items.length ? ' • النهاية ' + formatShortDate(d.items[d.items.length - 1].date) : '') + ' • ' : '') + getTeacherName(), W / 2, 112);
             let y = 190; const R = W - P;
             c.textAlign = 'right'; c.fillStyle = '#0f172a'; c.font = `bold 40px ${F}`; c.fillText(student.name, R, y + 22); y += 70;
             if (d.closed) {
@@ -2780,7 +2926,7 @@ body.dark-mode .side-menu-drawer{background:rgba(15,23,42,.82)!important;border-
                 const col3 = x.st === 'ok' ? ['#e1f7ea', '#34b36b'] : (x.st === 'no' ? ['#fde8e8', '#e57373'] : ['#f6f8fb', '#cfd8e3']);
                 c.fillStyle = col3[0]; mcRR(c, bx, by, bw, 100, 16); c.fill(); c.strokeStyle = col3[1]; c.lineWidth = 3; c.stroke();
                 c.fillStyle = '#0f172a'; c.textAlign = 'center'; c.font = `bold 26px ${F}`; c.fillText(formatShortDate(x.date), bx + bw / 2, by + 30);
-                c.font = `20px ${F}`; c.fillText(x.st === 'ok' ? 'حضر' : (x.st === 'no' ? 'غاب' : 'اليوم'), bx + bw / 2, by + 62);
+                c.font = `20px ${F}`; c.fillText(x.st === 'ok' ? (x.extra ? 'تعويض' : 'حضر') : (x.st === 'no' ? 'غاب' : 'اليوم'), bx + bw / 2, by + 62);
                 if (x.st === 'no') { c.fillStyle = '#92400e'; c.font = `15px ${F}`; c.fillText('لا يُحسب', bx + bw / 2, by + 84); }
             });
             y += rows * 112 + 20;
@@ -2797,8 +2943,10 @@ body.dark-mode .side-menu-drawer{background:rgba(15,23,42,.82)!important;border-
         function mcSendParent(studentId) {
             const student = students.find(s => s.id === studentId);
             if (!student) return;
-            const cv = mcDrawParentCard(student);
-            const msg = `تقرير الطالب/ة: ${student.name}\nمع تحيات ${getTeacherName()}.`;
+            mcShareCanvas(student, mcDrawParentCard(student), 'تقرير الطالب/ة');
+        }
+        function mcShareCanvas(student, cv, title) {
+            const msg = `${title}: ${student.name}\nمع تحيات ${getTeacherName()}.`;
             cv.toBlob(async blob => {
                 if (!blob) { alert('تعذر عمل الصورة.'); return; }
                 const file = new File([blob], 'تقرير-' + student.name + '.png', { type: 'image/png' });
@@ -2818,6 +2966,225 @@ body.dark-mode .side-menu-drawer{background:rgba(15,23,42,.82)!important;border-
                     window.open(`https://wa.me/${ph}?text=${encodeURIComponent(msg)}`, '_blank');
                 } else alert('تم حفظ صورة التقرير. أضف رقم ولي الأمر لإرسالها.');
             }, 'image/png');
+        }
+        /* ===== شاشة حساب الطالب (بالحصة): مدفوع / غير مدفوع لكل حصة، مع تاريخ الدفع ===== */
+        const spShowAll = {};
+        function spRows(student) {
+            const group = groups.find(g => g.id === student.groupId) || null;
+            const cur = group ? (group.currentSession || 1) : 1;
+            const dates = (group && group.sessionDates) || [];
+            const hidden = student.mcHidden || {}, over = student.mcDateOver || {};
+            const pd = student.paidDates || {};
+            let first = cur - 1;
+            for (let i = 0; i < cur; i++) {
+                if ((student.attendanceSessions && student.attendanceSessions[i]) || (student.paidSessions && student.paidSessions[i])) { first = i; break; }
+            }
+            const rows = [];
+            for (let i = first; i < cur; i++) {
+                if (hidden[i]) continue;
+                rows.push({ key: 'g' + i, i, date: over[i] || dates[i] || '', att: Boolean(student.attendanceSessions && student.attendanceSessions[i]), paid: Boolean(student.paidSessions && student.paidSessions[i]), pdate: pd[i] || '', extra: '' });
+            }
+            (student.mcExtras || []).forEach(e => { if (e && e.date) rows.push({ key: 'x' + e.id, i: -1, date: e.date, att: true, paid: Boolean(e.paid), pdate: e.paidDate || '', extra: e.id }); });
+            rows.sort((a, b) => (a.date < b.date ? -1 : (a.date > b.date ? 1 : 0)));
+            return { group, cur, fee: Number(group && group.fee) || 0, rows };
+        }
+        function spStats(S) {
+            const att = S.rows.filter(r => r.att).length;
+            const paid = S.rows.filter(r => r.paid).length;
+            const unpaid = S.rows.filter(r => r.att && !r.paid).length;
+            return { att, paid, unpaid, due: unpaid * S.fee, paidMoney: paid * S.fee };
+        }
+        function spVisible(student, S) {
+            return spShowAll[student.id] ? S.rows : S.rows.slice(-12);
+        }
+        function spRowHtml(r, sid, fee) {
+            const dt = formatShortDate(r.date);
+            const chip = r.att ? `<span class="ch ok">${r.extra ? 'تعويض' : 'حضر'}</span>` : '<span class="ch no">غاب</span>';
+            let right;
+            if (!r.att && !r.paid) right = '<span class="nt">لا يُحسب</span>';
+            else right = `<button type="button" class="${r.paid ? 'pb ok' : 'pb wa'}" onclick="spTogglePaid('${sid}','${r.key}')">${r.paid ? 'مدفوع ✓' + (r.pdate ? ' ' + formatShortDate(r.pdate) : '') : 'غير مدفوع'}</button>`;
+            return `<div class="sr"><span class="d" onclick="spEdit('${sid}','${r.key}')" style="cursor:pointer">${dt} ✎</span><span onclick="spEdit('${sid}','${r.key}')" style="cursor:pointer">${chip}</span>${right}</div>`;
+        }
+        function renderSessionCard(studentId) {
+            const student = students.find(s => s.id === studentId);
+            const box = document.getElementById('monthCardBody');
+            if (!student || !box) return;
+            const S = spRows(student), T = spStats(S), sid = student.id;
+            const vis = spVisible(student, S);
+            let h = `<div class="mc-name">${escHtml(student.name)}</div>`;
+            h += `<div class="mc-k"><div class="g"><b>${T.att}</b>حصص حضرها</div><div class="g" style="background:#e8f0ff;color:#1d4ed8"><b>${T.paid}</b>مدفوع</div><div style="background:#fff7e6;color:#92400e"><b>${T.unpaid}</b>غير مدفوع</div></div>`;
+            if (S.rows.length > vis.length) h += `<div class="mc-btns"><button type="button" style="background:#94a3b8" onclick="spToggleAll('${sid}')">عرض الأقدم (${S.rows.length - vis.length})</button></div>`;
+            else if (spShowAll[sid] && S.rows.length > 12) h += `<div class="mc-btns"><button type="button" style="background:#94a3b8" onclick="spToggleAll('${sid}')">آخر 12 حصة فقط</button></div>`;
+            h += '<div class="list">' + vis.map(r => spRowHtml(r, sid, S.fee)).join('') + `<div class="sr"><div class="mc-s mc-add" style="flex:1;padding:8px" onclick="spEdit('${sid}','new')">+</div></div></div>`;
+            h += '<div class="hint">اضغط التاريخ أو الحالة لتعديل الحصة، واضغط زر الدفع لتغيير مدفوع / غير مدفوع. + لإضافة حصة.</div>';
+            h += T.due > 0 ? `<div class="mc-due warn">المتبقي: ${T.due} ج</div>` : '<div class="mc-due ok">المتبقي: 0 ج • مسدد</div>';
+            h += `<div class="mc-row"><span>المدفوع</span><b>${T.paidMoney} ج</b></div>`;
+            const hiddenCount = Object.keys(student.mcHidden || {}).filter(k => student.mcHidden[k]).length;
+            if (hiddenCount) h += `<div class="mc-btns"><button type="button" style="background:#94a3b8" onclick="mcRestoreHidden('${sid}')">استعادة الحصص المخفية (${hiddenCount})</button></div>`;
+            h += `<div class="mc-btns">${T.unpaid ? `<button type="button" style="background:#16a56f" onclick="spPayAll('${sid}')">تسديد كل الحصص</button>` : ''}<button type="button" style="background:#25D366" onclick="spSendParent('${sid}')">إرسال للولي (صورة)</button></div>`;
+            h += '<div class="mc-btns"><button type="button" style="background:#64748b" onclick="closeModal(\'monthCardModal\')">إغلاق</button></div>';
+            const hd = document.querySelector('#monthCardModal .mc-hd');
+            if (hd && hd.firstChild) hd.firstChild.nodeValue = 'حساب الطالب';
+            const gs = document.getElementById('monthCardSub');
+            if (gs) gs.textContent = 'بالحصة • ' + S.fee + ' ج للحصة • ' + getTeacherName();
+            box.innerHTML = h;
+        }
+        function openSessionPayCard(studentId) {
+            const student = students.find(s => s.id === studentId);
+            if (!student) return;
+            delete spShowAll[studentId];
+            mcCurrentId = studentId;
+            renderSessionCard(studentId);
+            openModalById('monthCardModal');
+        }
+        function spAfterChange(studentId) {
+            saveStorage();
+            if (activeGroupId) renderStudentsTable(); else renderDashboard();
+            renderSessionCard(studentId);
+        }
+        function spToggleAll(studentId) { spShowAll[studentId] = !spShowAll[studentId]; renderSessionCard(studentId); }
+        function spSetPaid(student, key, paid, pdate) {
+            if (key.charAt(0) === 'x') {
+                const e = (student.mcExtras || []).find(x => x.id === key.slice(1)); if (!e) return;
+                e.paid = paid; e.paidDate = paid ? pdate : '';
+            } else {
+                const i = Number(key.slice(1));
+                if (!Array.isArray(student.paidSessions)) student.paidSessions = [];
+                while (student.paidSessions.length <= i) student.paidSessions.push(false);
+                student.paidSessions[i] = paid;
+                if (!student.paidDates) student.paidDates = {};
+                if (paid) student.paidDates[i] = pdate; else delete student.paidDates[i];
+            }
+        }
+        function spTogglePaid(studentId, key) {
+            const student = students.find(s => s.id === studentId); if (!student) return;
+            const r = spRows(student).rows.find(x => x.key === key); if (!r) return;
+            spSetPaid(student, key, !r.paid, localDateString());
+            spAfterChange(studentId);
+        }
+        function spPayAll(studentId) {
+            const student = students.find(s => s.id === studentId); if (!student) return;
+            const S = spRows(student), T = spStats(S);
+            if (!T.unpaid || !confirm('تسديد ' + T.unpaid + ' حصة (' + T.due + ' ج) بتاريخ اليوم؟')) return;
+            const today = localDateString();
+            S.rows.forEach(r => { if (r.att && !r.paid) spSetPaid(student, r.key, true, today); });
+            spAfterChange(studentId);
+        }
+        let spSheetAtt = 'ok', spSheetPaid = 'no';
+        function spSeg() {
+            const m = { SegA: spSheetAtt === 'ok', SegB: spSheetAtt === 'no', PSegA: spSheetPaid === 'ok', PSegB: spSheetPaid === 'no' };
+            Object.keys(m).forEach(k => { const el = document.getElementById('sp' + k); if (el) el.classList.toggle('on', m[k]); });
+        }
+        function spSetAtt(v) { spSheetAtt = v; spSeg(); }
+        function spSetPd(v) { spSheetPaid = v; spSeg(); const pe = document.getElementById('spPayDate'); if (pe && v === 'ok' && !pe.value) pe.value = localDateString(); }
+        function spEdit(studentId, key) {
+            const student = students.find(s => s.id === studentId); if (!student) return;
+            const isNew = key === 'new', isExtra = key.charAt(0) === 'x';
+            let r = { date: localDateString(), att: true, paid: false, pdate: '' }, title = 'إضافة حصة';
+            if (!isNew) { r = spRows(student).rows.find(x => x.key === key); if (!r) return; title = (isExtra ? 'حصة تعويض ' : 'حصة ') + formatShortDate(r.date); }
+            spSheetAtt = r.att ? 'ok' : 'no'; spSheetPaid = r.paid ? 'ok' : 'no';
+            const card = document.querySelector('#monthCardModal .modal-card');
+            mcSheetClose();
+            const sh = document.createElement('div'); sh.id = 'mcSheet';
+            let h = '<div class="dim" onclick="mcSheetClose()"></div><div class="sheet"><h4>' + title + '</h4>';
+            if (!isNew && !isExtra) h += '<div class="seg"><div id="spSegA" class="a ' + (r.att ? 'on' : '') + '" onclick="spSetAtt(\'ok\')">حضر</div><div id="spSegB" class="b ' + (r.att ? '' : 'on') + '" onclick="spSetAtt(\'no\')">غاب</div></div>';
+            h += '<div class="seg"><div id="spPSegA" class="a ' + (r.paid ? 'on' : '') + '" onclick="spSetPd(\'ok\')">مدفوع</div><div id="spPSegB" class="b ' + (r.paid ? '' : 'on') + '" onclick="spSetPd(\'no\')">غير مدفوع</div></div>';
+            h += '<div class="mc-edit"><label>تاريخ الحصة<input type="date" id="spSheetDate" value="' + r.date + '"></label><label>تاريخ الدفع<input type="date" id="spPayDate" value="' + (r.paid ? (r.pdate || '') : '') + '"></label></div>';
+            h += '<div class="hint" style="margin-top:8px">' + (isExtra || isNew ? 'حصة التعويض تُحسب حضور.' : 'حضر/غاب يغيّر الحضور في الصفحة اليومية كمان. تاريخ الحصة يخص هذا الطالب فقط.') + '</div>';
+            h += '<div class="mc-btns"><button type="button" class="sv" onclick="spSheetSave(\'' + studentId + '\',\'' + key + '\')">حفظ</button>' + (isNew ? '' : '<button type="button" class="dl" onclick="spSheetDelete(\'' + studentId + '\',\'' + key + '\')">' + (isExtra ? 'حذف الحصة' : 'إخفاء الحصة') + '</button>') + '<button type="button" class="cl" onclick="mcSheetClose()">إلغاء</button></div></div>';
+            sh.innerHTML = h; card.appendChild(sh);
+        }
+        function spSheetSave(studentId, key) {
+            const student = students.find(s => s.id === studentId); if (!student) return;
+            const date = document.getElementById('spSheetDate').value;
+            const pdateIn = document.getElementById('spPayDate').value;
+            if (!parseLocalDate(date)) { alert('برجاء اختيار تاريخ صحيح.'); return; }
+            const paid = spSheetPaid === 'ok';
+            if (paid && pdateIn && !parseLocalDate(pdateIn)) { alert('تاريخ الدفع غير صحيح.'); return; }
+            const pdate = pdateIn || localDateString();
+            if (key === 'new') {
+                if (!Array.isArray(student.mcExtras)) student.mcExtras = [];
+                student.mcExtras.push({ id: 'x' + Date.now(), date, paid, paidDate: paid ? pdate : '' });
+            } else if (key.charAt(0) === 'x') {
+                const e = (student.mcExtras || []).find(x => x.id === key.slice(1)); if (e) e.date = date;
+                spSetPaid(student, key, paid, pdate);
+            } else {
+                const i = Number(key.slice(1));
+                const group = groups.find(g => g.id === student.groupId) || null;
+                const gd = (group && group.sessionDates && group.sessionDates[i]) || '';
+                if (!Array.isArray(student.attendanceSessions)) student.attendanceSessions = [];
+                while (student.attendanceSessions.length <= i) student.attendanceSessions.push(false);
+                student.attendanceSessions[i] = (spSheetAtt === 'ok');
+                if (!student.mcDateOver) student.mcDateOver = {};
+                if (date === gd) delete student.mcDateOver[i]; else student.mcDateOver[i] = date;
+                spSetPaid(student, key, paid, pdate);
+            }
+            mcSheetClose(); spAfterChange(studentId);
+        }
+        function spSheetDelete(studentId, key) {
+            const student = students.find(s => s.id === studentId); if (!student) return;
+            if (key.charAt(0) === 'x') {
+                if (!confirm('حذف حصة التعويض دي؟')) return;
+                student.mcExtras = (student.mcExtras || []).filter(x => x.id !== key.slice(1));
+            } else {
+                if (!confirm('إخفاء الحصة دي من حساب الطالب؟ الحصة نفسها تفضل في المجموعة، وتقدر تستعيدها.')) return;
+                if (!student.mcHidden) student.mcHidden = {};
+                student.mcHidden[Number(key.slice(1))] = true;
+            }
+            mcSheetClose(); spAfterChange(studentId);
+        }
+        function spDrawParentCard(student) {
+            const S = spRows(student), T = spStats(S), vis = spVisible(student, S);
+            const W = 720, P = 32, F = 'Tahoma, "Segoe UI", sans-serif', RH = 66;
+            const H = 150 + 70 + 130 + vis.length * RH + 20 + 90 + 72 + 70;
+            const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+            const c = cv.getContext('2d'); c.direction = 'rtl'; c.textBaseline = 'middle';
+            c.fillStyle = '#dfe9f5'; c.fillRect(0, 0, W, H);
+            const L = 14, CW = W - 2 * L;
+            c.fillStyle = '#fff'; mcRR(c, L, L, CW, H - 2 * L, 30); c.fill();
+            c.save(); mcRR(c, L, L, CW, H - 2 * L, 30); c.clip();
+            const g = c.createLinearGradient(L, 0, W - L, 150); g.addColorStop(0, '#8a8cf5'); g.addColorStop(1, '#5b8def');
+            c.fillStyle = g; c.fillRect(L, L, CW, 150); c.restore();
+            c.fillStyle = '#fff'; c.textAlign = 'center';
+            c.font = `bold 38px ${F}`; c.fillText('حساب الطالب', W / 2, 62);
+            c.font = `24px ${F}`; c.fillText('بالحصة • ' + S.fee + ' ج للحصة • ' + getTeacherName(), W / 2, 112);
+            let y = 190; const R = W - P;
+            c.textAlign = 'right'; c.fillStyle = '#0f172a'; c.font = `bold 40px ${F}`; c.fillText(student.name, R, y + 22); y += 70;
+            const kw = (W - 2 * P - 28) / 3;
+            [[R - kw, T.att, 'حصص حضرها', '#e1f7ea', '#146c3c'], [R - 2 * kw - 14, T.paid, 'مدفوع', '#e8f0ff', '#1d4ed8'], [P, T.unpaid, 'غير مدفوع', '#fff7e6', '#92400e']].forEach(([x, v, t, bg, fg]) => {
+                c.fillStyle = bg; mcRR(c, x, y, kw, 110, 18); c.fill(); c.fillStyle = fg; c.textAlign = 'center';
+                c.font = `bold 48px ${F}`; c.fillText(String(v), x + kw / 2, y + 40); c.font = `22px ${F}`; c.fillText(t, x + kw / 2, y + 84);
+            });
+            y += 130;
+            const y0 = y;
+            vis.forEach((r, k) => {
+                const y = y0 + k * RH;
+                c.strokeStyle = '#e5ecf5'; c.lineWidth = 2; c.beginPath(); c.moveTo(P, y + RH); c.lineTo(R, y + RH); c.stroke();
+                c.textAlign = 'right'; c.fillStyle = '#0f172a'; c.font = `bold 28px ${F}`; c.fillText(formatShortDate(r.date), R, y + RH / 2);
+                const ch = r.att ? [(r.extra ? 'تعويض' : 'حضر'), '#e1f7ea', '#146c3c'] : ['غاب', '#fde8e8', '#b0123a'];
+                c.fillStyle = ch[1]; mcRR(c, R - 190, y + 14, 100, 38, 12); c.fill(); c.fillStyle = ch[2]; c.textAlign = 'center'; c.font = `bold 22px ${F}`; c.fillText(ch[0], R - 140, y + RH / 2);
+                if (!r.att && !r.paid) { c.fillStyle = '#92400e'; c.textAlign = 'left'; c.font = `20px ${F}`; c.fillText('لا يُحسب', P, y + RH / 2); return; }
+                const txt = r.paid ? 'مدفوع' + (r.pdate ? ' ' + formatShortDate(r.pdate) : '') : 'غير مدفوع';
+                const bw = 200;
+                if (r.paid) { c.fillStyle = '#16a56f'; mcRR(c, P, y + 10, bw, 46, 14); c.fill(); c.fillStyle = '#fff'; }
+                else { c.fillStyle = '#fff7e6'; mcRR(c, P, y + 10, bw, 46, 14); c.fill(); c.strokeStyle = '#f59e0b'; c.lineWidth = 3; c.stroke(); c.fillStyle = '#92400e'; }
+                c.textAlign = 'center'; c.font = `bold 24px ${F}`; c.fillText(txt, P + bw / 2, y + 34);
+            });
+            y += vis.length * RH + 20;
+            const ok = T.due === 0;
+            c.fillStyle = ok ? '#f1fbf5' : '#fff7e6'; mcRR(c, P, y, W - 2 * P, 70, 16); c.fill(); c.strokeStyle = ok ? '#34b36b' : '#f59e0b'; c.lineWidth = 3; c.stroke();
+            c.fillStyle = ok ? '#146c3c' : '#92400e'; c.textAlign = 'center'; c.font = `bold 32px ${F}`; c.fillText(ok ? 'المتبقي: 0 ج • مسدد' : 'المتبقي: ' + T.due + ' ج', W / 2, y + 36);
+            y += 90;
+            c.fillStyle = '#334155'; c.textAlign = 'right'; c.font = `26px ${F}`; c.fillText('المدفوع', R, y + 20);
+            c.textAlign = 'left'; c.font = `bold 28px ${F}`; c.fillStyle = '#0f172a'; c.fillText(T.paidMoney + ' ج', P, y + 20);
+            y += 60;
+            c.fillStyle = '#789'; c.textAlign = 'center'; c.font = `20px ${F}`; c.fillText('الحصة الغائبة غير محسوبة', W / 2, y + 12);
+            return cv;
+        }
+        function spSendParent(studentId) {
+            const student = students.find(s => s.id === studentId);
+            if (!student) return;
+            mcShareCanvas(student, spDrawParentCard(student), 'حساب الطالب/ة');
         }
 
         function getStudentSessionPayState(student, currentSession) {
@@ -3328,6 +3695,8 @@ body.dark-mode .side-menu-drawer{background:rgba(15,23,42,.82)!important;border-
             if (!Array.isArray(student.paidSessions)) student.paidSessions = [];
             while (student.paidSessions.length <= sessionIndex) student.paidSessions.push(false);
             student.paidSessions[sessionIndex] = checked;
+            if (!student.paidDates) student.paidDates = {};
+            if (checked) { if (!student.paidDates[sessionIndex]) student.paidDates[sessionIndex] = localDateString(); } else delete student.paidDates[sessionIndex];
             saveStorage();
             renderStudentsTable();
         }
@@ -4288,8 +4657,18 @@ body.dark-mode .side-menu-drawer{background:rgba(15,23,42,.82)!important;border-
                     else if (isAtt) { rowUnpaid = true; payBtnHtml = `<button type="button" class="daily-toggle-btn pay-no" onclick="toggleSessionPay('${student.id}', ${curIdx}, true)">⏳ لم يدفع</button>`; }
                     else payBtnHtml = `<button type="button" class="daily-toggle-btn pay-muted" onclick="toggleSessionPay('${student.id}', ${curIdx}, true)">غائب —</button>`;
                 }
-                return `<div class="daily-row ${rowUnpaid ? 'is-unpaid' : (isAtt ? 'is-present' : '')}"><div class="daily-student-info"><div style="width:100%;"><div class="daily-name-line"><input type="checkbox" class="daily-chk" ${selectedStudentIds.has(String(student.id)) ? 'checked' : ''} onchange="toggleRowSelect('${student.id}', this.checked)"><button type="button" class="student-name-btn" onclick="openStudentArchiveModal('${student.id}')">${escHtml(student.name)} ${renderFaceSavedMark(student)}</button>${mcBadgeHtml(student)}</div>${renderStudentMiniIcons(student.id)}</div></div><div class="daily-controls"><button type="button" class="daily-toggle-btn ${isAtt ? 'att-yes' : 'att-no'}" onclick="toggleSessionAtt('${student.id}', ${curIdx}, ${!isAtt})">${isAtt ? '✅ حاضر' : '❌ غائب'}</button>${payBtnHtml}</div></div>`;
+                return `<div class="daily-row ${rowUnpaid ? 'is-unpaid' : (isAtt ? 'is-present' : '')}"><div class="daily-student-info"><div style="width:100%;"><div class="daily-name-line"><input type="checkbox" class="daily-chk" ${selectedStudentIds.has(String(student.id)) ? 'checked' : ''} onchange="toggleRowSelect('${student.id}', this.checked)"><button type="button" class="student-name-btn dn-name" onclick="openStudentArchiveModal('${student.id}')">${escHtml(student.name)}</button><span class="dn-face">${renderFaceSavedMark(student)}</span><span class="dn-pill">${mcBadgeHtml(student)}</span></div>${renderStudentMiniIcons(student.id)}</div></div><div class="daily-controls"><button type="button" class="daily-toggle-btn ${isAtt ? 'att-yes' : 'att-no'}" onclick="toggleSessionAtt('${student.id}', ${curIdx}, ${!isAtt})">${isAtt ? '✅ حاضر' : '❌ غائب'}</button>${payBtnHtml}</div></div>`;
             }).join('');
+            fitDailyNames();
+        }
+
+        function fitDailyNames() {
+            const run = () => document.querySelectorAll('#dailyStudentsList .dn-name').forEach(b => {
+                let f = 16; b.style.fontSize = f + 'px';
+                while (b.scrollWidth > b.clientWidth + 1 && f > 10) { f -= 0.5; b.style.fontSize = f + 'px'; }
+            });
+            run();
+            if (window.requestAnimationFrame) requestAnimationFrame(run);
         }
 
         const TEACHER_NAME_KEY = 'teacher_name_v1';
