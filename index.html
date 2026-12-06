@@ -2624,18 +2624,10 @@ input.dmy-txt { font-size: 15px; padding: 9px 6px; }
         <div class="modal-card narrow">
             <button class="modal-close" onclick="closeModal('resetModal')">&times;</button>
             <h3 class="modal-title" style="color:#b91c1c; text-align:center;">♻️ إعادة ضبط البرنامج</h3>
-            <p class="modal-sub" style="text-align:center;">ده بيمسح كل بياناتك من على الجهاز: الطلبة والمجموعات والحضور والدفع والنقاط وأرشيف الشهادات. مفيش سيرفر، فاللي على جهازك بس هو اللي بيتمسح.</p>
-            <div style="background:#fef2f2;border:1.5px solid #fecaca;border-radius:14px;padding:12px;margin-bottom:12px;font-size:12px;font-weight:800;color:#991b1b;line-height:1.7;">
-                النسخة الاحتياطية إجبارية. مفيش إعادة ضبط قبل ما تنزّل نسخة.
-            </div>
-            <button type="button" class="btn btn-teal" style="width:100%;" onclick="resetDownloadBackup()">1) نزّل النسخة الاحتياطية</button>
-            <div id="resetStatus" style="font-size:11px;font-weight:800;color:#64748b;margin:8px 2px;text-align:center;"></div>
-            <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:900;color:#334155;margin:10px 2px;">
-                <input type="checkbox" id="resetDoneChk" onchange="resetCheckType()"> أخذت النسخة الاحتياطية على جهازي
-            </label>
-            <div style="font-size:12px;font-weight:900;color:#334155;margin:12px 2px 6px;">اكتب كلمة «حذف» للتأكيد</div>
-            <input type="text" id="resetTypeInput" class="form-control" placeholder="حذف" oninput="resetCheckType()">
-            <button type="button" id="resetGoBtn" class="btn btn-danger" style="width:100%;margin-top:14px;" disabled onclick="doResetNow()">2) امسح كل البيانات</button>
+            <p class="modal-sub" style="text-align:center;">هيتم أخذ نسخة احتياطية كاملة قبل التصفير، وبعدها يتم مسح كل البيانات. متأكد؟</p>
+            <div id="resetStatus" style="font-size:12px;font-weight:800;color:#64748b;margin:4px 2px 12px;text-align:center;min-height:18px;"></div>
+            <button type="button" id="resetGoBtn" class="btn btn-danger" style="width:100%;" onclick="doResetNow()">خد النسخة وامسح</button>
+            <button type="button" class="btn btn-ghost" style="width:100%;margin-top:8px;" onclick="closeModal('resetModal')">إلغاء</button>
         </div>
     </div>
 
@@ -2806,6 +2798,7 @@ input.dmy-txt { font-size: 15px; padding: 9px 6px; }
         /* 12.1: الحفظ مؤجل 300ms ويتكتب مرة واحدة، ويتفرّغ فوراً عند قفل/إخفاء الصفحة */
         let storageDirty = false, storageTimer = null, storageErrShown = false;
         function flushStorage() {
+            if (window.__resetting) return;
             if (storageTimer) { clearTimeout(storageTimer); storageTimer = null; }
             if (!storageDirty) return;
             storageDirty = false;
@@ -2820,6 +2813,7 @@ input.dmy-txt { font-size: 15px; padding: 9px 6px; }
             }
         }
         function saveStorage() {
+            if (window.__resetting) return;
             storageDirty = true;
             if (!storageTimer) storageTimer = setTimeout(flushStorage, 300);
         }
@@ -6035,13 +6029,38 @@ input.dmy-txt { font-size: 15px; padding: 9px 6px; }
             go.disabled = !(c.checked && String(t.value).trim() === 'حذف');
         }
         function doResetNow() {
-            const c = document.getElementById('resetDoneChk');
-            const t = document.getElementById('resetTypeInput');
-            if (!c || !c.checked || !t || String(t.value).trim() !== 'حذف') return;
-            try { localStorage.clear(); } catch (e) {}
-            try { sessionStorage.clear(); } catch (e) {}
-            try { if (window.indexedDB) indexedDB.deleteDatabase('cert_db_v1'); } catch (e) {}
-            location.reload();
+            const _st = document.getElementById('resetStatus');
+            const _setSt = function (txt, col) { if (_st) { _st.textContent = txt; _st.style.color = col || '#64748b'; } };
+            let _bkOk = false;
+            try {
+                const _obj = makeBackupObject();
+                const _json = JSON.stringify(_obj, null, 2);
+                if (!_json || _json.length < 20) throw new Error('empty');
+                downloadJSON(_obj, 'SmartStudentRecord_Backup');
+                _bkOk = true;
+            } catch (e) { _bkOk = false; }
+            if (!_bkOk) { _setSt('تعذّر أخذ النسخة الاحتياطية، فما اتمسحش أي حاجة. جرّب تاني.', '#b91c1c'); return; }
+            _setSt('تم تنزيل النسخة الاحتياطية ✓ — جاري مسح البيانات...', '#166534');
+            const _go = function () {
+                window.__resetting = true;
+                try { if (storageTimer) { clearTimeout(storageTimer); storageTimer = null; } } catch (e) {}
+                try { localStorage.clear(); } catch (e) {}
+                try { sessionStorage.clear(); } catch (e) {}
+                try { location.reload(); } catch (e) {}
+            };
+            try { if (typeof DB !== 'undefined' && DB && DB.db && DB.db.close) DB.db.close(); } catch (e) {}
+            try { if (typeof DB !== 'undefined' && DB && DB.reset) DB.reset(); } catch (e) {}
+            try {
+                if (window.indexedDB) {
+                    let _done = false;
+                    const _fin = function () { if (!_done) { _done = true; _go(); } };
+                    const _rq = indexedDB.deleteDatabase('cert_db_v1');
+                    _rq.onsuccess = _fin; _rq.onerror = _fin; _rq.onblocked = _fin;
+                    setTimeout(_fin, 1200);
+                    return;
+                }
+            } catch (e) {}
+            _go();
         }
         function openFinanceModal() {
             let grand = 0, rows = '';
@@ -7074,7 +7093,7 @@ input.dmy-txt { font-size: 15px; padding: 9px 6px; }
             'appDlg', 'appPrompt', 'certReviewModal', 'certStudentModal', 'certStampModal', 'certFontModal', 'certModal',
             'studentDashModal', 'vacationModal', 'faceRegisterModal', 'faceAttendanceModal', 'alarmModal',
             'monthCardModal', 'monthlyPayModal', 'studentFormModal', 'moveStudentsModal', 'groupFormModal',
-            'creditPayModal', 'studentArchiveModal', 'scheduleModal', 'todayModal', 'financeModal', 'leaderboardModal', 'safeExitModal'
+            'creditPayModal', 'studentArchiveModal', 'scheduleModal', 'todayModal', 'financeModal', 'leaderboardModal', 'safeExitModal', 'resetModal'
         ];
         let isApplyingPopState = false;
         let navSuppressPop = 0;
@@ -7631,7 +7650,7 @@ const $=id=>document.getElementById(id);
 
 /* ---------- تخزين على الجهاز فقط ---------- */
 function loadPrefs(){try{const o=JSON.parse(localStorage.getItem(PREF_KEY)||'{}');Object.assign(P,o);if(!P.pos)P.pos={x:.36,y:.935,s:.08};}catch(e){}try{EN=JSON.parse(localStorage.getItem(EN_KEY)||'{}')||{}}catch(e){EN={}}}
-function savePrefs(){try{localStorage.setItem(PREF_KEY,JSON.stringify(P))}catch(e){}}
+function savePrefs(){if(window.__resetting)return;try{localStorage.setItem(PREF_KEY,JSON.stringify(P))}catch(e){}}
 function saveEN(){try{localStorage.setItem(EN_KEY,JSON.stringify(EN))}catch(e){}}
 const DB={db:null,ok:true,reset(){this.ok=true;this.db=null},
  open(){return new Promise(res=>{if(this.db)return res(this.db);if(this.ok===false)return res(null);const to=setTimeout(()=>{this.ok=false;res(null)},9000);try{const r=indexedDB.open('cert_db_v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('imgs',{keyPath:'id'});r.onsuccess=()=>{clearTimeout(to);this.db=r.result;res(this.db)};r.onerror=()=>{clearTimeout(to);this.ok=false;res(null)};r.onblocked=()=>{clearTimeout(to);this.ok=false;res(null)}}catch(e){clearTimeout(to);this.ok=false;res(null)}})},
