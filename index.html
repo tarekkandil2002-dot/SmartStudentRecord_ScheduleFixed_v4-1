@@ -1943,7 +1943,7 @@ input.dmy-txt { font-size: 15px; padding: 9px 6px; }
             </svg>
             <div id="teacherNameView" class="curved-name-wrap">
                 <button type="button" class="curved-teacher-name" onclick="toggleEditTeacherName(true)" title="اضغط لتعديل الاسم">
-                    <span id="teacherNameDisplay">أ/ طارق قنديل</span>
+                    <span id="teacherNameDisplay">اسم المدرس</span>
                 </button>
             </div>
             <div id="teacherNameEdit" class="curved-name-edit">
@@ -2728,7 +2728,7 @@ input.dmy-txt { font-size: 15px; padding: 9px 6px; }
         /* =====================================================================
            سجل الطلاب الذكي - الإصدار 11.9 (مدمج به نظام التحضير بالوجه Face ID)
            ===================================================================== */
-        const APP_VERSION = '1.0.23';
+        const APP_VERSION = '1.0.24';
         const APP_VERSION_NOTE = 'جديد: تقرير الحصة بقى بيطلع لآخر حصة جات فعلاً ومستحيل يطلع غياب لحصة تاريخها لسه ما جاش + حصة واحدة بقى لها سجل واحد — رقم واحد ويوم واحد وحالة واحدة، وعلامة حضور ودفع واحدة لكل طالب في كل حصة، وإجمالي الدفع بيتحسب من السجل ده، وأي بيانات قديمة بتتحول مرة واحدة أول ما التطبيق يفتح + نافذة إدخال بالعربي جوه التطبيق بدل نافذة المتصفح في تعديل تاريخ الحصة وبداية نظام الشهر + ' + 'نسخة أمان تلقائية بتتاخد قبل أي حفظ وبترجع بزرار من «نسخة احتياطية» + صفحة المجموعات بقت مترتبة حسب يوم الحصة من السبت للجمعة، وفي نفس اليوم بالأقرب وقت الأول وبعدين بالاسم + ' + 'مفيش أي رسالة من رسايل المتصفح — كل تنبيه وكل تأكيد بقى مودال جوه التطبيق بالعربي (تأكيد / إلغاء) + المؤشر ما بيسبقش تاريخ الموبايل وإنهاء الحصة على حصة ميعادها ما جاش بيترفض + ' + 'حصة النهاردة بتفضل النهاردة، واللي بعدها أسبوع ورا أسبوع من عندها، والإصلاح بيشتغل مرة واحدة بس + ' + 'إصلاح التواريخ المكررة بقى محدود — كل حصة بتتحرك أسبوع واحد عن اللي قبلها، ومفيش أي حصة بتتبعد أكتر من إيقاعها الأسبوعي + ' + 'حصة واحدة بس لكل مجموعة في اليوم — مفيش تاريخين متكررين ولا علامتين لنفس الطالب في نفس الحصة، والتواريخ المكررة القديمة بتتصلح مرة واحدة بملخص بيظهر + ' + 'شبكة واحدة لكل شاشة — مساحة آمنة 10px من حدود الشاشة فمفيش أي حدود أو كروت بتتقص، وكل البلوكات بنفس العرض ونفس الحواف ونفس المسافات الرأسية + ' + 'الدفع بقى مسموح على أي حصة حتى اللي تاريخها لسه ما جاش — الدفعة بتتسجل بتاريخ النهاردة وبتتحسب على الحصة دي، والقفل بقى على تسجيل الحضور بس (في الصفحة اليومية وكارت الطالب وكارت الشهر) + ' + 'كل التواريخ بتتقارن بتاريخ الموبايل من مكان واحد، ورسالة الحصة الجاية بقت عن تاريخها + تاريخ تسجيل الحضور بقى مستقل عن تاريخ الحصة + تأكيد واضح قبل إنهاء الحصة أو حذف دفعة أو تعديل تاريخ + ' + 'شيت الدفع بقى بيقول بوضوح أنهي يوم بيتعدل وتاريخ الحصة مقفول فيه زي باقي الشاشات (تاريخ الدفع حرّ) + ' + 'تعديل تاريخ الحصة بيغيّر التاريخ بس — الحضور والغياب والإلغاء والدفع وأرقام الحصص والدورات بتفضل زي ما هي + ' + 'إلغاء الحصة بقى بالتاريخ (تاريخ واحد = إلغاء واحد ورقم الحصة مش بيتحرك) + ترتيب سجل الدفع بترتيب الحصص + الحصة القادمة ببتقول يومها وباقي كام يوم من تاريخ الموبايل + ' + 'ممنوع تسجيل حضور أو دفع لحصة تاريخها لسه ما جاش (بتظهر «لسه ما جاش» ومقفولة) + «النهارده» بقى من ساعة الموبايل وبيتحدث لو التطبيق فتح بعد نص الليل + ' + 'دواير اللوحة المختصرة اتنين فوق واتنين تحت بعرض الشاشة كامل واللافتات مش بتتلزق + ' + 'حقول التاريخ بقت خانة يوم/شهر/سنة (6/12/2026) وجنبها زرار تقويم بيفتح منتقي الموبايل + ' + 'صيغة التاريخ يوم/شهر/سنة كامل (6/12/2026) في كل الحصص والدفعات + ' + 'الخط رجع لمقاسه الأصلي والتخطيط بيملا عرض الشاشة من غير سحب أفقي + رصيد الحصص لطلاب «بالحصة» — الدفع بيزوّد الرصيد والحضور بس بيخصم، مع سجل دفع للقراءة فقط + شارة طريقة الدفع وبوكس الدفعة القادمة والحصص الجاية في صفحة الطالب + عمود الرصيد في الشيت الأساسي + ' + ' شهادة التقدير (من القائمة الجانبية) + إلغاء الحصة من المدرس + اللوحة المختصرة بأربع دوائر + بروتوكول الرجوع (زر رجوع الموبايل والسحب من حرف الشاشة يرجّعوا لورا) + تفاصيل الحصة بتلات دواير + صفحة الشرف بالنقاط وجرس التنبيهات + أصحاب الشهادة بالبرتقالي + إحصائيات الإلغاء والغياب + دواير على الأرشيف والخزنة ولوحة الشرف + إعادة ضبط بنسخة إجبارية + دواير على الشيت الأساسي والجدول + ميدالية النقاط على كارت الطالب شغالة لكل الطلاب وتفتح صفحة الشرف (ذهبي لو معاه شهادة) + تنبيه الشهادة برتقالي بدل الأحمر + الحصة القادمة مش غياب + أيقونة صفحة الطالب في صف الأيقونات + تعديل البيانات بيفتح الفورم لوحده + تكبير الأيقونات والأزرار والشارات مع العرض من الشاشة للشاشة + صفحة الطالب: صف دواير وصف لافتات وأربع أزرار في صف واحد';
         document.title = 'سجل الطلاب الذكي - الإصدار ' + APP_VERSION;
         (function () { const p = document.getElementById('appVersionPill'); if (p) { p.textContent = 'الإصدار ' + APP_VERSION + ' • جديد'; p.title = APP_VERSION_NOTE; } })();
@@ -3490,7 +3490,7 @@ input.dmy-txt { font-size: 15px; padding: 9px 6px; }
             }
             closeModal('cancelSessionModal');
             sessSetStatus(group, idx, true);
-            /* تصحيح طارق: الإلغاء بيلغي الحضور خالص - الحضور المسجل في الحصة دي مايتعدش ولا يظهر */
+            /* تصحيح: الإلغاء بيلغي الحضور خالص - الحضور المسجل في الحصة دي مايتعدش ولا يظهر */
             students.filter(s => s.groupId === group.id).forEach(s => { setAttMark(group, s, idx, false); });
             group.currentSession = cur + 1;
             ensureGroupDatesUpTo(group, group.currentSession + 4);
@@ -6368,7 +6368,7 @@ input.dmy-txt { font-size: 15px; padding: 9px 6px; }
         }
 
         function makeBackupObject() {
-            return { format: BACKUP_FORMAT, backupVersion: 3, appVersion: APP_VERSION, createdAt: new Date().toISOString(), teacherName: getTeacherName(), monthlyCutoffDate: getMonthlyCutoffDate(), vacations, groups, students };
+            return { format: BACKUP_FORMAT, backupVersion: 3, appVersion: APP_VERSION, createdAt: new Date().toISOString(), teacherName: getTeacherName(), monthlyCutoffDate: getMonthlyCutoffDate(), vacations, groups, students, certPrefs: (function(){try{return JSON.parse(localStorage.getItem('cert_prefs_v1')||'null')}catch(e){return null}})() };
         }
         function downloadJSON(obj, prefix) {
             const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json;charset=utf-8' });
@@ -6425,6 +6425,7 @@ input.dmy-txt { font-size: 15px; padding: 9px 6px; }
                 if (typeof data.teacherName === 'string' && data.teacherName.trim()) localStorage.setItem('teacher_name_v1', data.teacherName.trim());
                 if (typeof data.monthlyCutoffDate === 'string' && parseLocalDate(data.monthlyCutoffDate)) setMonthlyCutoffDate(data.monthlyCutoffDate);
                 if (Array.isArray(data.vacations)) { vacations = data.vacations; saveVacations(); }
+                if (data.certPrefs && typeof data.certPrefs === 'object') { try { localStorage.setItem('cert_prefs_v1', JSON.stringify(data.certPrefs)); if (window.__certReload) __certReload(); } catch (e) {} }
                 migrateAndNormalizeData(); saveStorage(); renderDashboard();
                 appAlert('✅ تم استرجاع البيانات بنجاح.');
             } catch (err) { appAlert('تعذّر استرجاع الملف: ' + err.message); }
@@ -6696,8 +6697,8 @@ input.dmy-txt { font-size: 15px; padding: 9px 6px; }
         }
 
         const TEACHER_NAME_KEY = 'teacher_name_v1';
-        function getTeacherName() { try { return localStorage.getItem(TEACHER_NAME_KEY) || 'أ/ طارق قنديل'; } catch { return 'أ/ طارق قنديل'; } }
-        function renderTeacherName() { const d = document.getElementById('teacherNameDisplay'); if (d) d.textContent = getTeacherName(); }
+        function getTeacherName() { try { return localStorage.getItem(TEACHER_NAME_KEY) || ''; } catch { return ''; } }
+        function renderTeacherName() { const d = document.getElementById('teacherNameDisplay'); if (d) d.textContent = getTeacherName() || 'اسم المدرس'; }
         function toggleEditTeacherName(editing) {
             document.getElementById('teacherNameView').style.display = editing ? 'none' : 'flex';
             document.getElementById('teacherNameEdit').style.display = editing ? 'flex' : 'none';
@@ -7519,6 +7520,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <input class="cert-inp" id="certStampName" dir="ltr" style="text-align:left;color:#1e3a8a;border-color:#bfdbfe" placeholder="Mr. ..." oninput="certStampTextChanged()">
     <div class="cert-lab">رقم التليفون (بيتكتب تلقائي)</div>
     <input class="cert-inp" id="certPhone2" inputmode="tel" dir="ltr" style="text-align:left;color:#1e3a8a;border-color:#bfdbfe" placeholder="01xx xxx xxxx" oninput="certStampTextChanged(this)">
+    <div class="cert-lab">اسم المدرسة على الختم (اختياري)</div>
+    <input class="cert-inp" id="certSchool" dir="ltr" style="text-align:left;color:#1e3a8a;border-color:#bfdbfe" placeholder="School name" oninput="certStampTextChanged()">
     <div class="cert-lab">اختار الختم</div>
     <div class="cert-sgrid" id="certStampGrid"></div>
     <button class="cert-link" id="certRestoreLink" onclick="certRestoreStamps()">استرجاع الأختام المخفية</button>
@@ -7569,8 +7572,44 @@ const FONTS=[
  {id:'alexbrush',name:'Alex Brush',fam:'CertAlexBrush'}
 ];
 const BUILTIN=[{id:'d1',label:'الصف الأول'},{id:'d2',label:'الصفوف 2-3'},{id:'d3',label:'الصفوف 4-5'},{id:'d4',label:'الصف السادس'}];
-const HIS='user-seal';
-const HIS_SEALS=['user-seal','his-1','his-2','his-3'];
+const HIS='his-1';
+const HIS_SEALS=['his-1','his-2','his-3'];
+/* ===== 1.0.24: الأختام التلاتة قوالب — الاسم والرقم والمدرسة بيتكتبوا نص فوق الصورة، ومفيش أي بيانات شخصية جوه البرنامج ===== */
+const TPL_SEALS={
+ 'his-1':{color:'#2c52d2',name:{x:.500,y:.582,sz:.076,mw:.44},phone:{x:.500,y:.645,sz:.046,mw:.38},school:{arc:{r:.345,ang:90,sz:.040,spread:1.0}}},
+ 'his-2':{color:'#2951d0',name:{x:.500,y:.595,sz:.066,mw:.50},phone:{x:.500,y:.645,sz:.036,mw:.40},school:{x:.500,y:.726,sz:.052,mw:.86}},
+ 'his-3':{color:'#2b52d3',name:{arc:{r:1.40,cy:-.80,ang:90,sz:.044,spread:.62}},phone:{x:.500,y:.805,sz:.032,mw:.34}}
+};
+function tplDrawSlot(ctx,slot,txt,w,h,ox,oy){
+ if(!slot||!txt)return;
+ const fnt=function(sz){return '700 '+sz+'px "Liberation Sans", Arial, Helvetica, sans-serif'};
+ if(slot.arc){
+  let sz=slot.arc.sz*w;ctx.font=fnt(sz);
+  const R=slot.arc.r*w,maxw=R*2*(slot.arc.spread||.9);
+  while(sz>5&&ctx.measureText(txt).width>maxw){sz-=1;ctx.font=fnt(sz)}
+  const cxs=ox+w/2,cys=oy+(slot.arc.cy!==undefined?slot.arc.cy*h:h/2),tw=ctx.measureText(txt).width,a0=slot.arc.ang*Math.PI/180;
+  let cum=0;
+  for(let i=0;i<txt.length;i++){
+   const ch=txt.charAt(i),cw=ctx.measureText(ch).width,a=a0-((cum+cw/2)-tw/2)/R;
+   ctx.save();ctx.translate(cxs,cys);ctx.rotate(a-Math.PI/2);ctx.translate(0,R);
+   ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillText(ch,0,0);ctx.restore();
+   cum+=cw;
+  }
+ }else{
+  let sz=slot.sz*w;ctx.font=fnt(sz);
+  while(sz>5&&ctx.measureText(txt).width>slot.mw*w){sz-=1;ctx.font=fnt(sz)}
+  ctx.textAlign='center';ctx.textBaseline='alphabetic';
+  ctx.fillText(txt,ox+slot.x*w,oy+slot.y*h);
+ }
+}
+function tplSealText(ctx,id,ox,oy,w,h){
+ const T=TPL_SEALS[id];if(!T)return;
+ ctx.save();ctx.fillStyle=T.color;
+ tplDrawSlot(ctx,T.name,(P.sName||'').trim(),w,h,ox,oy);
+ tplDrawSlot(ctx,T.phone,(P.sPhone||'').trim(),w,h,ox,oy);
+ tplDrawSlot(ctx,T.school,(P.sSchool||'').trim(),w,h,ox,oy);
+ ctx.restore();
+}
 const READY=[{id:'ready-blue',color:'#14307f'},{id:'ready-red',color:'#8f1515'},{id:'ready-green',color:'#136332'},{id:'ready-purple',color:'#4c1d95'}];
 const LAY={nx:.522,ny:.497,nw:.47,dx:.245,dy:.907};
 /* ===== 1.0.22: مقاسات كل قالب على حدة — الاسم على السطر المنقّط، والتاريخ على الشرطة، والختم في المكان الفاضي ===== */
@@ -7584,7 +7623,7 @@ function layFor(id){return LAY_BY_DESIGN[id]||LAY}
 function stampPosOf(){const sp=(P.stampPos||{})[P.design];if(sp&&sp.x!==undefined&&sp.y!==undefined)return {x:sp.x,y:sp.y};const c=customDesigns.find(z=>z.id===P.design);if(c&&c.sx!==undefined&&c.sy!==undefined)return {x:c.sx,y:c.sy};const L=LAY_BY_DESIGN[P.design];if(L)return {x:L.sx,y:L.sy};return {x:P.pos.x,y:P.pos.y}}
 const W=1200,H=849;
 const NAVY='#1e3a8a';
-let P={design:'d1',font:'greatvibes',stamp:HIS,sName:'',sPhone:'',title:'',date:'',pos:{x:.36,y:.935,s:.08},hidden:[],nameScale:1,selected:[],manual:'',batch:[],namePos:{},stampPos:{},cur:null};
+let P={design:'d1',font:'greatvibes',stamp:HIS,sName:'',sPhone:'',sSchool:'',title:'',date:'',pos:{x:.36,y:.935,s:.08},hidden:[],nameScale:1,selected:[],manual:'',batch:[],namePos:{},stampPos:{},cur:null};
 let customDesigns=[],uploadedStamps=[],EN={};
 const imgCache={};
 let dragging=false,lifted=false,pinFlash=0;
@@ -7667,6 +7706,7 @@ async function drawStampAt(ctx,id,cx,cy,size,opt){
   /* الختم اللي انت رافعه بيترسم زي ما هو بالظبط: مفيش دمج ولا شفافية ولا تلوين ولا ظل */
   ctx.save();
   ctx.drawImage(im,cx-w/2,cy-h/2,w,h);
+  if(TPL_SEALS[id])tplSealText(ctx,id,cx-w/2,cy-h/2,w,h);
   ctx.restore();
  }else{
   const pad=Math.ceil(w*.04),tw=Math.ceil(w)+pad*2,th=Math.ceil(h)+pad*2;
@@ -7751,7 +7791,7 @@ window.certNameSizeChanged=function(){P.nameScale=Number($('certNameSize').value
 window.certSizeChanged=function(){P.pos.s=Number($('certSize').value)/100;savePrefs();certDraw();renderMini()};
 window.certStampTextChanged=function(src){
  if(src&&src.id==='certPhone2')$('certPhone').value=src.value;
- P.sPhone=($('certPhone').value||'').trim();P.sName=($('certStampName').value||'').trim();
+ P.sPhone=($('certPhone').value||'').trim();P.sName=($('certStampName').value||'').trim();P.sSchool=($('certSchool')?($('certSchool').value||'').trim():'');
  if(src&&src.id==='certPhone')$('certPhone2').value=P.sPhone;
  savePrefs();certDraw();renderMini();renderStampGrid();
 };
@@ -7814,7 +7854,7 @@ function syncCertUI(){
  try{const ns=$('certNameSize');if(ns)ns.value=String(Math.round((P.nameScale||1)*100))}catch(e){}
  try{const cs=$('certSize');if(cs)cs.value=String(Math.round(((P.pos&&P.pos.s)||.08)*100))}catch(e){}
  try{if($('certDateFmt'))$('certDateFmt').textContent=dateText()}catch(e){}
- try{if($('certStampName'))$('certStampName').value=P.sName||''}catch(e){}
+ try{if($('certStampName'))$('certStampName').value=P.sName||''}catch(e){}try{if($('certSchool'))$('certSchool').value=P.sSchool||''}catch(e){}
  try{if($('certPhone2'))$('certPhone2').value=P.sPhone||''}catch(e){}
  try{renderStrip()}catch(e){}
  try{renderMini()}catch(e){}
@@ -7881,7 +7921,8 @@ function editBatchRow(row,entry){
  inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();finish(true)}else if(e.key==='Escape'){e.preventDefault();finish(false)}};
 }
 window.certRestoreStamps=function(){P.hidden=[];savePrefs();renderStampGrid()};
-window.certOpenStamps=function(){$('certStampName').value=P.sName||'';$('certPhone2').value=P.sPhone||'';renderStampGrid();$('certStampModal').style.display='block'};
+window.certOpenStamps=function(){$('certStampName').value=P.sName||'';$('certPhone2').value=P.sPhone||'';try{$('certSchool').value=P.sSchool||''}catch(e){};
+window.__certReload=function(){try{loadPrefs();var _n=document.getElementById('certStampName'),_p=document.getElementById('certPhone2'),_s=document.getElementById('certSchool');if(_n)_n.value=P.sName||'';if(_p)_p.value=P.sPhone||'';if(_s)_s.value=P.sSchool||'';certDraw()}catch(e){}};renderStampGrid();$('certStampModal').style.display='block'};
 
 /* رفع صور (تصميم / ختم) - بتتصغر وبتتحفظ في الجهاز */
 function readImage(file,maxSide,type,q){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=rej;fr.onload=()=>{const i=new Image();i.onerror=rej;i.onload=()=>{const k=Math.min(1,maxSide/Math.max(i.width,i.height));const c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const x=c.getContext('2d');if(type==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(i,0,0,c.width,c.height);res({data:c.toDataURL(type,q),w:c.width,h:c.height})};i.src=fr.result};fr.readAsDataURL(file)})}
