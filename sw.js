@@ -1,11 +1,11 @@
-// Service Worker - سجل الطلاب الذكي (الإصدار 11.9 + Face ID Offline)
-const CACHE_NAME = 'smart-student-record-v12.9-ios';
+// Service Worker - سجل الطلاب الذكي (1.0.25)
+// 1.0.25: مفيش أي حاجة من النت في طريق الفتح — الخطوط ومكتبة الوجه بتتحمّل بعد ما البرنامج يفتح.
+const CACHE_NAME = 'smart-student-record-v13.3';
 
 const CORE_ASSETS = [
   './',
   './index.html',
-  './manifest.json',
-  'https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js'
+  './manifest.json'
 ];
 
 // تثبيت الـ Service Worker وتخزين الملفات الأساسية
